@@ -1,0 +1,69 @@
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+    padding: 20px;
+    text-align: center;
+}
+
+#mood-text {
+    font-size: 2.5rem;
+    line-height: 1.5;
+    max-width: 800px;
+}
+
+/* === Mood-Driven Styles === */
+
+/* HAPPY MOOD: Bouncy, Bright Yellow */
+span[data-emotion="happy"] {
+    color: #FFD700; /* Gold */
+    font-weight: 900;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.7);
+    display: inline-block; /* Essential for transform/animation */
+    animation: bounce 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0px) scale(1);
+    }
+    to {
+        transform: translateY(-5px) scale(1.1);
+    }
+}
+
+/* SAD MOOD: Faded, Cool Blue, Slow Fade */
+span[data-emotion="sad"] {
+    color: #6A5ACD; /* Slate Blue */
+    font-weight: 300;
+    opacity: 0.6;
+    display: inline-block;
+    animation: slow-fade 3s infinite alternate;
+}
+
+@keyframes slow-fade {
+    from {
+        opacity: 0.6;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* WORRIED MOOD: Shaky, Fast-paced, Reddish hue */
+span[data-emotion="worried"] {
+    color: #cc5500; /* Dark Orange/Rust */
+    font-weight: 700;
+    display: inline-block;
+    animation: shake 0.2s infinite alternate;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    50% { transform: translate(-1px, -2px) rotate(-1deg); }
+    100% { transform: translate(-3px, 0px) rotate(1deg); }
+}
